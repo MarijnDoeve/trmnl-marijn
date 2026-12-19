@@ -1,5 +1,5 @@
-{% assign cards_a = IDX_0.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
-{% assign cards_b = IDX_1.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
+{% assign cards_a = IDX_0.included.cards | sort: "listChangedAt" | reverse %}
+{% assign cards_b = IDX_1.included.cards | sort: "listChangedAt" | reverse %}
 {% assign total = 3 %}
 {% assign base = 1 %}
 {% assign ea = cards_a.size %}
