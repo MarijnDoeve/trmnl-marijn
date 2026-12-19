@@ -1,0 +1,48 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: ''
+refresh_interval_floor: ''
+polling_url: "{% assign ids = list_ids | split: \",\" %}\r\n{%- for list_id in ids -%}\r\n{{ base_url }}/api/lists/{{ list_id }}/cards\r\n{% endfor %}"
+polling_headers: x-api-key={{ token }}&accept=application/json
+polling_body: ''
+id: 273681
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+oauth_authorize_url: ''
+oauth_token_url: ''
+oauth_scopes: ''
+oauth_scope_separator: ''
+oauth_refresh_url: ''
+oauth_auth_params: ''
+oauth_token_headers: ''
+oauth_token_site: ''
+oauth_token_params: ''
+oauth_token_request_auth_method: ''
+oauth_body_format: ''
+oauth_token_response_metadata: ''
+oauth_authorization_method: ''
+oauth_refresh_params: ''
+oauth_token_field_name: ''
+oauth_expiry_field_name: ''
+oauth_expiry_strategy: ''
+oauth_fixed_expiry_ms: ''
+custom_fields:
+- keyname: base_url
+  field_type: url
+  name: Base URL
+  description: Base URL of you planka instance (without /api)
+- keyname: list_ids
+  field_type: multi_string
+  name: List ID's
+  description: ID's of list you want to show
+- keyname: token
+  field_type: text
+  name: API token
+name: Planka
+description: ''
+refresh_interval: 15

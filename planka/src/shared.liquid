@@ -1,0 +1,11 @@
+<!-- Card -->
+{% template card %}
+<div class="item bg--white rounded--xsmall p--1">
+  <div class="content">
+    <span class="title title--small" data-value-fit="true">{{ card.name }}</span>
+    {% if card.dueDate %}
+    <span class="label label--small label--underline">{{ card.dueDate | l_date: "%a, %e %b" }} </span>
+    {% endif %}
+  </div>
+</div>
+{% endtemplate %}

@@ -1,0 +1,28 @@
+<div class="layout bg--gray-75 rounded">
+  <div class="columns">
+    <div class="column pl--2">
+      <div class="item px--1">
+        <div class="content">
+          <div class="title text-stroke text-stroke-large">Todo</div>
+        </div>
+      </div>
+      {% for card in IDX_0.items %}
+      {% render "card", card: card %}
+      {% endfor %}
+    </div>
+    <div class="column pr--2">
+      <div class="item px--1">
+        <div class="content">
+          <div class="title text-stroke text-stroke-large">Doing</div>
+        </div>
+      </div>
+      {% for card in IDX_1.items %}
+      {% render "card", card: card %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<div class="title_bar">
+  <img class="image" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/planka.svg">
+  <span class="title">Chaos Controll</span>
+</div>
