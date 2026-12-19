@@ -9,3 +9,29 @@
   </div>
 </div>
 {% endtemplate %}
+
+<!-- List: heading, cards (max `limit`), empty state and overflow hint -->
+{% template list %}
+<div class="item px--1">
+  <div class="content">
+    <div class="title text-stroke text-stroke-large">{{ name }}</div>
+  </div>
+</div>
+{% if cards.size == 0 %}
+<div class="item px--1">
+  <div class="content">
+    <span class="label label--small">Nothing here</span>
+  </div>
+</div>
+{% endif %}
+{% for card in cards limit: limit %}
+{% render "card", card: card %}
+{% endfor %}
+{% if cards.size > limit %}
+<div class="item px--1">
+  <div class="content">
+    <span class="label label--small">+{{ cards.size | minus: limit }} more</span>
+  </div>
+</div>
+{% endif %}
+{% endtemplate %}
