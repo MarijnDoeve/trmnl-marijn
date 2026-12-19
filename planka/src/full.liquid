@@ -1,10 +1,12 @@
+{% assign cards_a = IDX_0.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
+{% assign cards_b = IDX_1.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
 <div class="layout layout--top bg--gray-75 rounded">
   <div class="columns pt--2">
     <div class="column pl--2">
-      {% render "list", name: IDX_2.item.name, cards: IDX_0.items, limit: 8 %}
+      {% render "list", name: IDX_0.item.name, cards: cards_a, limit: 8 %}
     </div>
     <div class="column pr--2">
-      {% render "list", name: IDX_3.item.name, cards: IDX_1.items, limit: 8 %}
+      {% render "list", name: IDX_1.item.name, cards: cards_b, limit: 8 %}
     </div>
   </div>
 </div>

@@ -1,8 +1,10 @@
+{% assign cards_a = IDX_0.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
+{% assign cards_b = IDX_1.included.cards | where: "isClosed", false | sort: "listChangedAt" | reverse %}
 {% assign total = 8 %}
 {% assign base = 4 %}
-{% assign ea = IDX_0.items.size %}
+{% assign ea = cards_a.size %}
 {% if ea < 1 %}{% assign ea = 1 %}{% endif %}
-{% assign eb = IDX_1.items.size %}
+{% assign eb = cards_b.size %}
 {% if eb < 1 %}{% assign eb = 1 %}{% endif %}
 {% assign limit_a = total | minus: eb %}
 {% if limit_a < base %}{% assign limit_a = base %}{% endif %}
@@ -10,10 +12,10 @@
 {% if limit_b < base %}{% assign limit_b = base %}{% endif %}
 <div class="layout layout--col layout--top bg--gray-75 rounded px--2 pt--2">
   <div class="flex flex--col gap--small w--full grow basis--0">
-    {% render "list", name: IDX_2.item.name, cards: IDX_0.items, limit: limit_a %}
+    {% render "list", name: IDX_0.item.name, cards: cards_a, limit: limit_a %}
   </div>
   <div class="flex flex--col gap--small w--full grow basis--0">
-    {% render "list", name: IDX_3.item.name, cards: IDX_1.items, limit: limit_b %}
+    {% render "list", name: IDX_1.item.name, cards: cards_b, limit: limit_b %}
   </div>
 </div>
 <div class="title_bar">

@@ -10,9 +10,6 @@ refresh_interval_floor: ''
 polling_url: |-
   {% assign ids = list_ids | split: "," %}
   {%- for list_id in ids -%}
-  {{ base_url }}/api/lists/{{ list_id }}/cards
-  {% endfor %}
-  {%- for list_id in ids -%}
   {{ base_url }}/api/lists/{{ list_id }}
   {% endfor %}
 polling_headers: x-api-key={{ token }}&accept=application/json
