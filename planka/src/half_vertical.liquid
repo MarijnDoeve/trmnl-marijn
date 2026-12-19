@@ -1,20 +1,24 @@
-<div class="layout layout--col bg--gray-75 rounded px--2">
-  <div class="item px--1">
-    <div class="content">
-      <div class="title text-stroke text-stroke-large">{{ IDX_2.item.name }}</div>
+<div class="layout layout--col layout--top bg--gray-75 rounded px--2 pt--2">
+  <div class="w--full" style="height: 50%;">
+    <div class="item px--1">
+      <div class="content">
+        <div class="title text-stroke text-stroke-large">{{ IDX_2.item.name }}</div>
+      </div>
     </div>
+    {% for card in IDX_0.items %}
+    {% render "card", card: card %}
+    {% endfor %}
   </div>
-  {% for card in IDX_0.items %}
-  {% render "card", card: card %}
-  {% endfor %}
-  <div class="item px--1">
-    <div class="content">
-      <div class="title text-stroke text-stroke-large">{{ IDX_3.item.name }}</div>
+  <div class="w--full" style="height: 50%;">
+    <div class="item px--1">
+      <div class="content">
+        <div class="title text-stroke text-stroke-large">{{ IDX_3.item.name }}</div>
+      </div>
     </div>
+    {% for card in IDX_1.items %}
+    {% render "card", card: card %}
+    {% endfor %}
   </div>
-  {% for card in IDX_1.items %}
-  {% render "card", card: card %}
-  {% endfor %}
 </div>
 <div class="title_bar">
   <img class="image" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/planka.svg">
