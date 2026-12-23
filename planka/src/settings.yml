@@ -7,11 +7,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: |-
-  {% assign ids = list_ids | split: "," %}
-  {%- for list_id in ids -%}
-  {{ base_url }}/api/lists/{{ list_id }}
-  {% endfor %}
+polling_url: "{% assign ids = list_ids | split: \",\" %}\r\n{%- for list_id in ids -%}\r\n{{ base_url }}/api/lists/{{ list_id }}\r\n{% endfor %}"
 polling_headers: x-api-key={{ token }}&accept=application/json
 polling_body: ''
 id: 273681
